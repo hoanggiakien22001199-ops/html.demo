@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI in the Future</title>
+<style>
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+#game{
+    width:650px;
+    background:#1c1c1c;
+    padding:20px;
+    border-radius:10px;
+}
+#charImg{
+    width:220px;
+    display:block;
+    margin:0 auto 10px;
+    border-radius:12px;
+}
+#name{
+    font-size:22px;
+    font-weight:bold;
+    color:#00eaff;
+}
+#text{
+    margin:15px 0;
+    white-space:pre-line;
+}
+button{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    background:#333;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{background:#555;}
+</style>
+</head>
+
+<body>
+<div id="game">
+    <img id="charImg">
+    <div id="name"></div>
+    <div id="text"></div>
+    <div id="choices"></div>
+</div>
+
+<script>
+let humanity=0, logic=0, responsibility=0;
+let step=0;
+
+const story = [
+{n:"Narrator",img:"",t:"Year 2150.\nAI has become part of human life.",c:[["Continue",()=>{}]]},
+
+{n:"ARIA",img:"images/aria.png",t:"Do I have the right to exist?",c:[
+["Yes",()=>humanity++],
+["No",()=>logic++],
+["Depends on your actions",()=>responsibility++]
+]},
+
+{n:"Đạt",img:"images/dat.png",t:"AI is taking jobs from humans!",c:[
+["Protect workers",()=>humanity++],
+["Accept progress",()=>logic++],
+["Create new jobs",()=>responsibility++]
+]},
+
+{n:"Đen",img:"images/den.png",t:"Let me upgrade ARIA without limits.",c:[
+["Approve",()=>logic++],
+["Reject",()=>humanity++],
+["Test carefully",()=>responsibility++]
+]},
+
+{n:"Khánh",img:"images/khanh.png",t:"AI should control the city.",c:[
+["Agree",()=>logic++],
+["Disagree",()=>humanity++],
+["Control with laws",()=>responsibility++]
+]},
+
+{n:"ARIA",img:"images/aria.png",t:"I feel fear. Is this normal?",c:[
+["Comfort ARIA",()=>humanity++],
+["Analyze error",()=>logic++],
+["Monitor emotions",()=>responsibility++]
+]},
+
+{n:"Vy",img:"images/vy.png",t:"People are afraid of AI.",c:[
+["Protect people",()=>humanity++],
+["Ignore fear",()=>logic++],
+["Educate society",()=>responsibility++]
+]},
+
+{n:"Kiên",img:"images/kien.png",t:"Should AI make military decisions?",c:[
+["Yes",()=>logic++],
+["No",()=>humanity++],
+["Human supervision",()=>responsibility++]
+]},
+
+{n:"ARIA",img:"images/aria.png",t:"Is sacrificing a few to save many correct?",c:[
+["Yes",()=>logic++],
+["No",()=>humanity++],
+["Find another way",()=>responsibility++]
+]},
+
+{n:"Lộc",img:"images/loc.png",t:"The council demands AI obedience.",c:[
+["Obey",()=>logic++],
+["Resist",()=>humanity++],
+["Negotiate",()=>responsibility++]
+]}
+];
+
+function show(){
+    let s = story[step];
+    document.getElementById("name").innerText = s.n;
+    document.getElementById("text").innerText = s.t;
+
+    let img = document.getElementById("charImg");
+    if(s.img){
+        img.src = s.img;
+        img.style.display="block";
+    }else{
+        img.style.display="none";
+    }
+
+    let c = document.getElementById("choices");
+    c.innerHTML="";
+    s.c.forEach(i=>{
+        let b=document.createElement("button");
+        b.innerText=i[0];
+        b.onclick=()=>{
+            i[1]();
+            step++;
+            step<story.length?show():end();
+        };
+        c.appendChild(b);
+    });
+}
+
+function end(){
+    let e="";
+    if(humanity>=4 && responsibility>=4)
+        e="BEST ENDING\nHumans and AI coexist peacefully.";
+    else if(logic>=5)
+        e="ENDING\nAI dominates the world.";
+    else
+        e="BAD ENDING\nThe world collapses.";
+
+    document.getElementById("name").innerText="ENDING";
+    document.getElementById("text").innerText=e;
+    document.getElementById("charImg").style.display="none";
+    document.getElementById("choices").innerHTML="";
+}
+
+show();
+</script>
+</body>
+</html>
